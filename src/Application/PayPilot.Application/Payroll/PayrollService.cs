@@ -4,11 +4,27 @@ using System.Globalization;
 
 namespace PayPilot.Application.Payroll;
 
+public interface IPayrollService
+{
+    Task<EmployeeProfile> GetMyProfileAsync(CancellationToken cancellationToken = default);
+
+    Task<PayslipLookup> GetMyPayslipAsync(int year, int month, CancellationToken cancellationToken = default);
+
+    Task<PayslipComparison> CompareMyPayslipsAsync(
+        int earlierYear,
+        int earlierMonth,
+        int laterYear,
+        int laterMonth,
+        CancellationToken cancellationToken = default);
+
+    Task<NetPayCalculation> CalculateMyNetPayAsync(decimal gross, CancellationToken cancellationToken = default);
+}
+
 /// <summary>
 /// Payroll use cases for the signed-in employee. The API and the AI tools both call this,
 /// so both get the same validation and the same tenant check.
 /// </summary>
-public sealed class PayrollService(IPayrollRepository repository, ICurrentUser user)
+public sealed class PayrollService(IPayrollRepository repository, ICurrentUser user) : IPayrollService
 {
     public async Task<EmployeeProfile> GetMyProfileAsync(CancellationToken cancellationToken = default)
     {

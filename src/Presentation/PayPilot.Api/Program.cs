@@ -1,4 +1,7 @@
+using PayPilot.Api.Identity;
+using PayPilot.Application;
 using PayPilot.Infrastructure.Ai;
+using PayPilot.Infrastructure.Persistence;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +9,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Aspire shared defaults: OpenTelemetry, health checks, service discovery, resilience
 builder.AddServiceDefaults();
 builder.AddPayPilotAi();
+
+builder.Services.AddPayPilotApplication();
+builder.Services.AddPayPilotPersistence();
+builder.AddPayPilotIdentity();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

@@ -6,6 +6,15 @@
 ### Health check (from ServiceDefaults)
 GET {{PayPilot.Api_HostAddress}}/health
 
+### Signed-in employee's profile (development user: Ana)
+GET {{PayPilot.Api_HostAddress}}/me/profile
+
+### November 2026 payslip
+GET {{PayPilot.Api_HostAddress}}/me/payslips/2026/11
+
+### A month with no payslip - expect 404 with a message
+GET {{PayPilot.Api_HostAddress}}/me/payslips/2025/11
+
 ### Chat: streamed answer (Server-Sent Events)
 POST {{PayPilot.Api_HostAddress}}/chat
 Content-Type: application/json

@@ -7,7 +7,7 @@ public static class ServiceRegistration
 {
     public static IServiceCollection AddPayPilotApplication(this IServiceCollection services)
     {
-        services.AddScoped<PayrollService>();
+        services.AddScoped<IPayrollService, PayrollService>();
 
         return services;
     }
