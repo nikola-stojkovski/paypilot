@@ -26,6 +26,7 @@
   <Folder Name="/Tests/">
     <Project Path="tests/PayPilot.Application.Tests/PayPilot.Application.Tests.csproj" />
     <Project Path="tests/PayPilot.Domain.Tests/PayPilot.Domain.Tests.csproj" />
+    <Project Path="tests/PayPilot.Infrastructure.Ai.Tests/PayPilot.Infrastructure.Ai.Tests.csproj" />
     <Project Path="tests/PayPilot.Infrastructure.Persistence.Tests/PayPilot.Infrastructure.Persistence.Tests.csproj" />
   </Folder>
 </Solution>
