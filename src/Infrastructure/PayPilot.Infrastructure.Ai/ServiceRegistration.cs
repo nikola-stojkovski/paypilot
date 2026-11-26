@@ -1,6 +1,8 @@
-using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
+using PayPilot.Infrastructure.Ai.Pipeline;
+using PayPilot.Infrastructure.Ai.Tools;
 
 namespace PayPilot.Infrastructure.Ai;
 
@@ -10,9 +12,13 @@ public static class ServiceRegistration
     {
         builder.AddOllamaApiClient("chat")
             .AddChatClient()
-            .ConfigureOptions(options => options.Temperature ??= 0f)
-            .UseOpenTelemetry(configure: c =>
-                c.EnableSensitiveData = builder.Environment.IsDevelopment());
+            .UsePayPilotPipeline(recordMessagesInTraces: builder.Environment.IsDevelopment());
+
+        // Per request: the tools act for the signed-in user of that request
+        builder.Services.AddScoped<PayrollTools>();
+
+        // The model has no clock: the chat adds today's date to the prompt
+        builder.Services.TryAddSingleton(TimeProvider.System);
 
         builder.Services.AddOllamaResilience();
 
