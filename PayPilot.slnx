@@ -24,6 +24,7 @@
     <Project Path="src/Presentation/PayPilot.Api/PayPilot.Api.csproj" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="tests/PayPilot.Application.Tests/PayPilot.Application.Tests.csproj" />
     <Project Path="tests/PayPilot.Domain.Tests/PayPilot.Domain.Tests.csproj" />
   </Folder>
 </Solution>
